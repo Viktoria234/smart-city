@@ -1,0 +1,11 @@
+.container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 99vw;
+    height: 90vh;
+}
+
+.video-container{
+    margin: 10px 150px 10px 10px;
+}
