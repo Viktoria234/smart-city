@@ -7,7 +7,7 @@ const Graphs = ({data}) => {
     return(
         <>
         {data.length > 0 ? (
-                <LineChart style={{width:'100%', maxWidth:'400px', maxHeight: '70vh', aspectRatio:1.618}} 
+                <LineChart style={{margin:'50px 0 100px 0', width:'100%', maxWidth:'1200px', maxHeight: '70vh', aspectRatio:1.618}} 
                 responsive data={data} margin={{top:20, right:10, left:10, bottom:20,}}
                 >
                     <CartesianGrid strokeDasharray="3 3" stroke="gray" />

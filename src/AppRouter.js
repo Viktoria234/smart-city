@@ -11,12 +11,12 @@ const AppRouter = () => {
                 <div className="first-section"><img className="link-1" src='icon1.svg'/></div>
                 <div className="second-section">
                     <Link className="link" to='/'>Главная</Link>
-                    <Link className="link" to='/analys'>Анализ</Link>
+                    <Link className="link" to='/analysis'>Анализ</Link>
                 </div>
             </div>
             <Routes>
                 <Route path="/" element={<Main/>}/>
-                <Route path='/analys' element={<Neuro/>}/>
+                <Route path='/analysis' element={<Neuro/>}/>
             </Routes>
         </Router>
     )

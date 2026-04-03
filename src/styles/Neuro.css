@@ -6,15 +6,47 @@
     flex-direction: column;
     flex-wrap: wrap;
     width: 99vw;
+    padding-top: 20px;
 
 }
+
+.info{
+    display: 'flex';
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 1000px;
+}
+
+.video-container{
+    margin-top: 50px;
+}
+
 video{
-    border-radius: 10px;
-    border: 3px solid rgb(3, 3, 79);
+    border-radius: 5px;
+    border: 5px solid rgb(3, 3, 79);
 }
 
 .dashboards-container{
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.recommend-container{
+    background-color: #f8f9fa;
+    border-left: 6px solid #007bff;
+    margin: 50px 0 70px 0;
+    padding: 15px;
+    width: 80%;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.recommend-container:hover{
+    transform: scale(1.1);
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
 }

@@ -31,7 +31,6 @@ const Neuro = () => {
 
     const analyzeTraffic = (data) => {
         if (data.length === 0) return "Ожидание потока данных...";
-        
         const current = data[data.length - 1];
         const { cars, people } = current;
 
@@ -54,7 +53,7 @@ const Neuro = () => {
     const startPrediction = async() =>{
         const videoEl = videoRef.current;
         if (videoEl && videoEl.currentTime !== lastSecondRef.current){
-            if (Math.abs(videoEl.currentTime - lastSecondRef.current) >= 1){
+            if (Math.abs(videoEl.currentTime - lastSecondRef.current) >= 0.5){
                 lastSecondRef.current = videoEl.currentTime;
             //дата из видео
             const areaTime = new Date(2026, 2, 4, 16, 46, 54)
@@ -85,30 +84,50 @@ const Neuro = () => {
             }
         }
 
+    const getPeakTraffic = () => {
+        if (responce.length == 0){
+            return null
+        } 
+        return responce.reduce((max, current) => {
+            return current.cars > max.cars ? current : max;
+        })
+    }
+
+    const peakTraffic = getPeakTraffic();
+
 
     return(
         <div className="container">
-            <div className="video-container">
-                <h2 style={{textAlign:"center"}}>Трасса Алматы-Конаев</h2>
-                <video onPlay={startPrediction} ref={videoRef} src='./kunaev.mp4' width="1000px" controls/>
+            <h2 style={{fontSize:"30px", borderBottom:"3px solid black"}}>Динамика движения в реальном времени</h2>
+            <div className='info'>
+                <p>По статистике, трасса Алматы — Конаев считается самой загруженной автомобильной дорогой в Казахстане, несмотря на её платный статус. В 2025 году по данному направлению проехало около 11,8 млн автомобилей, что делает её лидером по интенсивности трафика в стране. Использование данной трассы для обучения системы умного светофорного регулирования обосновано тем, что она представляет собой оптимальную среду для работы с реальными транспортными данными. Высокая и неравномерная нагрузка позволяет эффективно обучать алгоритмы таким функциям, как перераспределение транспортных потоков, сокращение времени ожидания и предотвращение эффекта «бутылочного горлышка».</p>
             </div>
             <div className="recommend-container" style={{
                     backgroundColor: '#f8f9fa',
                     borderLeft: '6px solid #007bff',
-                    margin: '200px',
+                    margin: '50px 0 70px 0',
                     padding: '15px',
-                    width:'50%',
+                    width:'80%',
                     marginBottom: '20px',
                     borderRadius: '4px',
                     boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
                     textAlign:'left'
                  }}>
                 <h4 style={{ margin: '0 0 10px 0', color: '#555' }}>Рекомендация умного светофора:</h4>
-                <p style={{ fontSize: '1.1rem', fontWeight: '500', margin: 0 }}>
+                <p style={{ fontSize: '16px', fontWeight: '500', margin: 0 }}>
                     {loading ? "Загрузка нейросети..." : recommend}
                 </p>
             </div>
+            {peakTraffic && (
+                <div className='recommend-container'><p>Пик траффика: {peakTraffic.cars} машин(ы) в {peakTraffic.name}</p></div>
+            )}
+            <div className="video-container">
+                <h2 style={{textAlign:"center"}}>Трасса Алматы-Конаев</h2>
+                <video onPlay={startPrediction} ref={videoRef} src='./kunaev.mp4' width="1000px" controls/>
+            </div>
+            <div style={{margin:'50px 0 10px 0',backgroundColor:'#2982e150', background:'linearl-gradient(135deg, #007bff 0%, #0056b3 100%)', width:'100%', textAlign:'center'}}><h2>Статистика траффика</h2></div>
             <Graphs data ={responce}/>
+            
         </div>
     );
 }
