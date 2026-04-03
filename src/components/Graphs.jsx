@@ -2,6 +2,6 @@ import React from "react";
 
 const Graphs = () => {
     return(
-        <div></div>
+        <div>Блок для отображения графиков</div>
     )
 }
