@@ -1,11 +1,20 @@
 .container{
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-direction: column;
+    flex-wrap: wrap;
     width: 99vw;
-    height: 90vh;
+
+}
+video{
+    border-radius: 10px;
+    border: 3px solid rgb(3, 3, 79);
 }
 
-.video-container{
-    margin: 10px 150px 10px 10px;
+.dashboards-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }

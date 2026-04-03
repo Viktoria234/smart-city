@@ -7,7 +7,7 @@
     background: radial-gradient(circle,rgba(184, 211, 255, 1) 6%, rgba(255, 255, 255, 1) 50%);
 }
 
-h1, p{
+h1, h2, p{
     font-family: "Open Sans", sans-serif;
     font-optical-sizing: auto;
     font-style: normal;
@@ -31,4 +31,22 @@ p{
     justify-content: center;
     flex-direction: column;
     
+}
+
+.btn{
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    padding: 12px 24px;
+     border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    outline: none;
 }
