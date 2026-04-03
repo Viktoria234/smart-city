@@ -1,7 +1,8 @@
+import Graphs from "./Graphs";
 
 const Report = () => {
     return(
-        <div>Страница с отчетами</div>
+        <div></div>
     )
 }
 

@@ -9,7 +9,7 @@ const AppRouter = () => {
     return(
         <Router>
             <div className="navigation">
-                <div className="first-section"><p className="link-1">Иконка</p></div>
+                <div className="first-section"><img className="link-1" src='icon1.svg'/></div>
                 <div className="second-section">
                     <Link className="link" to='/'>Главная</Link>
                     <Link className="link" to='/analys'>Анализ</Link>

@@ -1,12 +1,14 @@
 import '../styles/Neuro.css'
 import { useEffect, useRef, useState } from "react"
 import { ObjectDetector, FilesetResolver} from "@mediapipe/tasks-vision";
-//`https://storage.googleapis.com/mediapipe-tasks/object_detector/efficientdet_lite0_uint8.tflite`
+import Graphs from './Graphs';
+
 
 const Neuro = () => {
     const videoRef = useRef()
-    const [responce, setResponce] = useState('');
+    const [responce, setResponce] = useState([]);
     const [detector, setDetector] = useState()
+    const lastSecondRef = useRef(-1)
     const [loading, setLoading] = useState(false);
     const videoEl = videoRef.current;
 
@@ -17,7 +19,7 @@ const Neuro = () => {
             const objectDetector = await ObjectDetector.createFromOptions(vision, {
                 baseOptions: {
                     modelAssetPath:'https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite',
-                    delegate: "CPU"
+                    delegate: "GPU"
                 },
                 scoreThreshold: 0.2,
                 runningMode: "VIDEO"
@@ -28,37 +30,54 @@ const Neuro = () => {
         setLoading(false)
     }, [])
 
-    let lastVideo = -1;
     const startPrediction = async() =>{
-        if (videoEl && videoEl.currentTime !== lastVideo ){
-            lastVideo = videoEl.currentTime
+        if (videoEl && videoEl.currentTime !== lastSecondRef.current){
+            if (Math.abs(videoEl.currentTime - lastSecondRef.current) >= 0.5){
+                lastSecondRef.current = videoEl.currentTime;
+            //дата из видео
+            const areaTime = new Date(2026, 2, 4, 16, 46, 54)
+            const detectionTime = areaTime.getTime() + (videoEl.currentTime * 1000)
+            const realDetectionTime = new Date(detectionTime)
+            const timeForGraph = realDetectionTime.toLocaleTimeString('ru-Ru', {hour:'2-digit', minute:"2-digit", second:'2-digit'})
             const startTime = performance.now();
-            if (ObjectDetector){
+            if (detector){
                 const detectsData = detector.detectForVideo(videoEl, startTime)
-                console.log(detectsData)
-            }   
+                const carsDetected = detectsData.detections.filter(el => el.categories[0].categoryName.includes(['car', 'truck', 'bus', 'train'])).length
+                const peopleDetected = detectsData.detections.filter(el => el.categories[0].categoryName == 'person').length
+                setResponce(prev=>{
+                    const newData = {
+                        name: timeForGraph,
+                        cars: carsDetected,
+                        people: peopleDetected,
+                    }
+                    const limit = [...prev, newData].slice(-30)
+                    return limit
+                })}   
+                console.log(responce)
+            }
+            }
+            
+            if (videoEl && videoEl.paused && !videoEl.ended){
+                window.requestAnimationFrame(startPrediction);
+            }
         }
-        if (videoEl && videoEl.paused && !videoEl.ended){
-            window.requestAnimationFrame(startPrediction);
-        }
-    }
+        
 
 
     return(
         <div className="container">
             <div className="video-container">
-                <video onPlay={startPrediction} ref={videoRef} src='./kunaev.mp4' width="800px" controls/>
+                <video onPlay={startPrediction} ref={videoRef} src='./kunaev.mp4' width="500px" controls/>
             </div>
+            <Graphs data ={responce}/>
             <div className="dashboards-container">
                 <div className="dashboard-container"></div>
                 <div className="response-container">
-                    {loading ? <p>Идет анализ</p> : <p></p>}
                 </div>
             </div>
         </div>
-    )
-
-    
+    );
 }
+    
 
 export default Neuro;
