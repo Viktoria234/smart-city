@@ -85,7 +85,7 @@ const Neuro = () => {
         }
 
     const getPeakTraffic = () => {
-        if (responce.length == 0){
+        if (responce.length === 0){
             return null
         } 
         return responce.reduce((max, current) => {
