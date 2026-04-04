@@ -1,6 +1,5 @@
 import "./styles/Navigation.css"
 import {BrowserRouter as Router, Route, Routes, Link} from "react-router-dom";
-import { useState } from "react";
 import Main from "./components/Main";
 import Neuro from "./components/Neuro";
 

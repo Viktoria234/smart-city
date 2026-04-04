@@ -65,7 +65,7 @@ const Neuro = () => {
             if (detectsData && detectsData.detections){
                 const checkingTypes = ['car', 'truck', 'bus', 'train']
                 const carsDetected = detectsData.detections.filter(el => checkingTypes.includes(el.categories[0].categoryName)).length
-                const peopleDetected = detectsData.detections.filter(el => el.categories[0].categoryName == 'person').length
+                const peopleDetected = detectsData.detections.filter(el => el.categories[0].categoryName === 'person').length
                 setResponce(prev=>{
                     const newData = {
                         name: timeForGraph,
