@@ -117,7 +117,7 @@ const Neuro = () => {
                 <h2 style={{textAlign:"center"}}>Трасса Алматы-Конаев</h2>
                 <video onPlay={startPrediction} ref={videoRef} src='./kunaev.mp4' controls/>
             </div>
-            <div style={{margin:'50px 0 10px 0',backgroundColor:'#2982e150', background:'linearl-gradient(135deg, #007bff 0%, #0056b3 100%)', width:'100%'}}><h2 style={{textAlign:'center'}}>Статистика траффика</h2></div>
+            <div style={{margin:'50px 0 10px 0',backgroundColor:'#2982e150', background:'linearl-gradient(135deg, #007bff 0%, #0056b3 100%)', display:'flex', width:'100%', alignItems:'center', justifyContent:'center'}}><h2>Статистика траффика</h2></div>
             <Graphs data ={responce}/>
             
         </div>
