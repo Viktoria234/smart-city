@@ -7,7 +7,7 @@ const Graphs = ({data}) => {
     return(
         <>
         {data.length > 0 ? (
-                <LineChart style={{margin:'50px 0 100px 0', width:'70%', maxHeight: '70vh', aspectRatio:1.618}} 
+                <LineChart style={{ width:'70%', maxHeight: '70vh', aspectRatio:1.618}} 
                 responsive data={data} margin={{top:20, right:10, left:10, bottom:20,}}
                 >
                     <CartesianGrid strokeDasharray="3 3" stroke="gray" />
@@ -49,7 +49,7 @@ const Graphs = ({data}) => {
                 </LineChart>
             
             
-        ): (<p style={{padding:"123px", textAlign:"center"}}>Ожидание данных...</p>)}
+        ): (<p style={{padding:"123px 0", textAlign:"center"}}>Ожидание данных...</p>)}
         </>
         
     )
