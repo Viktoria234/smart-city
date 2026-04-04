@@ -98,11 +98,12 @@ const Neuro = () => {
 
     return(
         <div className="container">
-            <h2 style={{fontSize:"30px", borderBottom:"3px solid black"}}>Динамика движения в реальном времени</h2>
+            <h2 className='first-header'>Динамика движения в реальном времени</h2>
             <div className='info'>
                 <p>По статистике, трасса Алматы — Конаев считается самой загруженной автомобильной дорогой в Казахстане, несмотря на её платный статус. В 2025 году по данному направлению проехало около 11,8 млн автомобилей, что делает её лидером по интенсивности трафика в стране. Использование данной трассы для обучения системы умного светофорного регулирования обосновано тем, что она представляет собой оптимальную среду для работы с реальными транспортными данными. Высокая и неравномерная нагрузка позволяет эффективно обучать алгоритмы таким функциям, как перераспределение транспортных потоков, сокращение времени ожидания и предотвращение эффекта «бутылочного горлышка».</p>
             </div>
-            <div className="recommend-container" style={{
+            <div className='alerts'>
+                <div className="recommend-container" style={{
                     backgroundColor: '#f8f9fa',
                     borderLeft: '6px solid #007bff',
                     margin: '50px 0 70px 0',
@@ -117,13 +118,14 @@ const Neuro = () => {
                 <p style={{ fontSize: '16px', fontWeight: '500', margin: 0 }}>
                     {loading ? "Загрузка нейросети..." : recommend}
                 </p>
+                </div>
+                {peakTraffic && (
+                    <div className='recommend-container'><p>Пик траффика: {peakTraffic.cars} машин(ы) в {peakTraffic.name}</p></div>
+                )}
             </div>
-            {peakTraffic && (
-                <div className='recommend-container'><p>Пик траффика: {peakTraffic.cars} машин(ы) в {peakTraffic.name}</p></div>
-            )}
             <div className="video-container">
                 <h2 style={{textAlign:"center"}}>Трасса Алматы-Конаев</h2>
-                <video onPlay={startPrediction} ref={videoRef} src='./kunaev.mp4' width="1000px" controls/>
+                <video onPlay={startPrediction} ref={videoRef} src='./kunaev.mp4' width="70%" controls/>
             </div>
             <div style={{margin:'50px 0 10px 0',backgroundColor:'#2982e150', background:'linearl-gradient(135deg, #007bff 0%, #0056b3 100%)', width:'100%', textAlign:'center'}}><h2>Статистика траффика</h2></div>
             <Graphs data ={responce}/>

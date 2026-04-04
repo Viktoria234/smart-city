@@ -54,3 +54,25 @@ p{
 .btn:hover{
     transform: scale(1.2);
 }
+
+@media (max-width:800px) {
+    h1{
+        font-size: 30px;
+        font-weight: 800;
+    }
+}
+
+@media (max-width:5730px) {
+    h1{
+    font-size: 26px;
+    font-weight: 800;
+    }
+    p{
+        width: 70%;
+        text-align: center;
+    }
+    .btn{
+        margin-top: 25px;
+    }
+    
+}
